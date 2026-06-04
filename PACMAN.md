@@ -156,6 +156,207 @@ Pacman was released in 1980 by Namco and became one of the most iconic video gam
 - Leaderboards
 - Multiple game modes
 
+## Implementation Guide
+
+### Architecture Overview
+
+The Pacman game implementation follows a modular component-based architecture:
+
+```
+Game State Management
+├── Player (Pacman)
+├── Ghosts (AI Entities)
+├── Maze (Game Board)
+├── Pellets & Power-ups
+└── Score & Lives
+```
+
+### Core Components
+
+#### 1. Game State
+- Maintains current game state (playing, paused, game over)
+- Tracks player position and direction
+- Manages ghost positions and states
+- Stores pellet locations
+- Handles score and lives
+
+#### 2. Pacman Controller
+- Processes keyboard input (Arrow Keys, WASD)
+- Updates Pacman position based on valid moves
+- Detects pellet collisions
+- Handles power-up activation
+- Manages direction queue for smooth movement
+
+#### 3. Ghost AI Engine
+- Implements pathfinding algorithms (BFS, A*)
+- Defines unique behavior for each ghost
+- Handles chase and scatter modes
+- Manages power-up evasion behavior
+- Implements ghost respawn logic
+
+#### 4. Collision Detection
+- Pacman vs. Pellets
+- Pacman vs. Power Pellets
+- Pacman vs. Ghosts
+- Pacman vs. Walls
+- Ghost vs. Walls
+
+#### 5. Rendering System
+- Canvas or DOM-based rendering
+- Sprite management
+- Animation frames
+- Score display
+- Lives indicator
+
+### Game Loop
+
+```javascript
+function gameLoop() {
+  // 1. Process input
+  handlePlayerInput();
+  
+  // 2. Update game state
+  updatePacmanPosition();
+  updateGhostPositions();
+  
+  // 3. Check collisions
+  checkPacmanGhostCollision();
+  checkPacmanPelletCollision();
+  checkPacmanPowerUpCollision();
+  
+  // 4. Update game logic
+  updatePowerUpDuration();
+  checkLevelComplete();
+  checkGameOver();
+  
+  // 5. Render
+  render();
+  
+  // 6. Schedule next frame
+  requestAnimationFrame(gameLoop);
+}
+```
+
+### Data Structures
+
+#### Maze Representation
+```javascript
+// 0 = path, 1 = wall
+const maze = [
+  [1, 1, 1, 1, 1, ...],
+  [1, 0, 0, 0, 1, ...],
+  [1, 0, 1, 0, 1, ...],
+  ...
+];
+```
+
+#### Entity Position
+```javascript
+const pacman = {
+  x: 13,
+  y: 11,
+  direction: 'right',
+  nextDirection: 'right',
+  speed: 1
+};
+```
+
+#### Ghost Object
+```javascript
+const ghost = {
+  x: 14,
+  y: 13,
+  color: 'red',
+  mode: 'chase', // 'chase' or 'scatter'
+  speed: 0.8,
+  targetX: null,
+  targetY: null
+};
+```
+
+### AI Algorithms
+
+#### Blinky (Red Ghost) - Direct Chase
+- Calculates shortest path to Pacman
+- Uses BFS or A* pathfinding
+- Always in chase mode
+
+#### Pinky (Pink Ghost) - Ambush
+- Targets 4 tiles ahead of Pacman's direction
+- Attempts to cut off Pacman's path
+- Switches between chase and scatter
+
+#### Inky (Blue Ghost) - Unpredictable
+- Uses complex algorithm combining Blinky and Pacman positions
+- Creates unpredictable behavior
+- Varies based on level
+
+#### Clyde (Orange Ghost) - Flee/Chase
+- Chases when far from Pacman (>8 tiles)
+- Flees to corner when close (<8 tiles)
+- Adds strategic depth
+
+### Performance Considerations
+
+1. **Pathfinding Optimization**
+   - Cache pathfinding results
+   - Use simplified algorithms for lower-end devices
+   - Implement path smoothing
+
+2. **Collision Detection**
+   - Use spatial partitioning
+   - Implement early exit conditions
+   - Batch collision checks
+
+3. **Rendering Optimization**
+   - Use canvas for better performance
+   - Implement dirty rectangle updates
+   - Cache sprite assets
+
+4. **Memory Management**
+   - Reuse objects instead of creating new ones
+   - Implement object pooling for pellets
+   - Clean up unused references
+
+### Configuration
+
+Key game parameters that can be adjusted:
+
+```javascript
+const CONFIG = {
+  MAZE_WIDTH: 28,
+  MAZE_HEIGHT: 31,
+  PACMAN_SPEED: 1,
+  GHOST_SPEED: 0.8,
+  POWER_UP_DURATION: 8000, // ms
+  PELLET_POINTS: 10,
+  POWER_PELLET_POINTS: 50,
+  GHOST_POINTS: [200, 400, 800, 1600],
+  INITIAL_LIVES: 3,
+  LEVELS: 256
+};
+```
+
+### Testing Strategy
+
+1. **Unit Tests**
+   - Collision detection logic
+   - Pathfinding algorithms
+   - Score calculations
+   - State transitions
+
+2. **Integration Tests**
+   - Game loop execution
+   - Input handling
+   - Ghost AI behavior
+   - Level progression
+
+3. **Performance Tests**
+   - Frame rate consistency
+   - Memory usage
+   - Pathfinding speed
+   - Rendering performance
+
 ## Fun Facts
 
 - The original game was called "Puck Man" in Japan
