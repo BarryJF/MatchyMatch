@@ -118,6 +118,13 @@ const GAMES = [
     description: 'Slide & merge tiles to reach the 2048 tile',
     color: '#f65e3b',
   },
+  {
+    id: 'checkers',
+    emoji: '♟️',
+    name: 'Checkers',
+    description: 'Capture all opponent pieces in this classic strategy game',
+    color: '#8b4513',
+  },
 ]
 
 export default function GamePicker({ onGameSelect }) {
