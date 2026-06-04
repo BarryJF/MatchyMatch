@@ -1,0 +1,356 @@
+.checkers-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.checkers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 1rem;
+}
+
+.checkers-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--label-primary);
+}
+
+.difficulty-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.difficulty-selector label {
+  font-weight: 600;
+  color: var(--label-secondary);
+}
+
+.difficulty-selector select {
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--separator);
+  border-radius: 0.5rem;
+  background-color: var(--background-secondary);
+  color: var(--label-primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.difficulty-selector select:hover:not(:disabled) {
+  border-color: var(--label-primary);
+}
+
+.difficulty-selector select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.checkers-status {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--background-secondary);
+  border-radius: 0.75rem;
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+.player-info.red {
+  background-color: rgba(255, 59, 48, 0.1);
+  border: 2px solid rgba(255, 59, 48, 0.3);
+}
+
+.player-info.black {
+  background-color: rgba(0, 0, 0, 0.1);
+  border: 2px solid rgba(0, 0, 0, 0.3);
+}
+
+.player-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--label-primary);
+}
+
+.player-pieces {
+  font-size: 0.85rem;
+  color: var(--label-secondary);
+}
+
+.player-score {
+  font-size: 0.8rem;
+  color: var(--label-tertiary);
+}
+
+.game-status {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.current-player {
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0;
+  color: var(--label-primary);
+}
+
+.current-player.red {
+  color: #ff3b30;
+}
+
+.current-player.black {
+  color: #000;
+}
+
+.ai-thinking {
+  font-size: 0.85rem;
+  color: var(--label-secondary);
+  margin: 0;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.game-over {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0;
+  color: var(--label-primary);
+}
+
+.winner {
+  font-size: 0.95rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.winner.red {
+  color: #ff3b30;
+}
+
+.winner.black {
+  color: #000;
+}
+
+.checkers-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: #8b7355;
+  border: 3px solid #5d4e37;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.checkers-square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.checkers-square.light {
+  background-color: #f0d9b5;
+}
+
+.checkers-square.dark {
+  background-color: #b58863;
+}
+
+.checkers-square.selected {
+  background-color: #baca44;
+  box-shadow: inset 0 0 0 3px #7cb342;
+}
+
+.checkers-square.valid-move {
+  background-color: #a1d82a;
+}
+
+.checkers-square.valid-move::after {
+  content: '';
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  background-color: rgba(161, 216, 42, 0.6);
+  border-radius: 50%;
+  animation: pulse-move 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-move {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.move-indicator {
+  position: absolute;
+  width: 40%;
+  height: 40%;
+  border: 3px solid rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.checkers-piece {
+  width: 85%;
+  height: 85%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.checkers-piece.red {
+  background: radial-gradient(circle at 30% 30%, #ff6b6b, #ff3b30);
+  border: 3px solid #cc0000;
+  color: #fff;
+}
+
+.checkers-piece.black {
+  background: radial-gradient(circle at 30% 30%, #333, #000);
+  border: 3px solid #000;
+  color: #fff;
+}
+
+.checkers-piece.king {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.3), 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+.checkers-piece.king::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 215, 0, 0.8);
+  animation: king-glow 2s ease-in-out infinite;
+}
+
+@keyframes king-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.8);
+  }
+}
+
+.king-symbol {
+  font-size: 1.2rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.checkers-square:hover .checkers-piece {
+  transform: scale(1.05);
+}
+
+.checkers-controls {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: #007aff;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0051d5;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .checkers-container {
+    padding: 0.75rem;
+    gap: 1rem;
+  }
+
+  .checkers-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .checkers-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .checkers-status {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .checkers-board {
+    border-width: 2px;
+  }
+
+  .btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}
