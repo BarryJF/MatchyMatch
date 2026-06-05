@@ -3,14 +3,14 @@
 /* ── Apple-inspired design tokens ───────────────────────────────── */
 :root {
   /* Backgrounds */
-  --bg-base:        #f2f2f7;
+  --bg-base:        #87ceeb;
   --bg-surface:     #ffffff;
   --bg-elevated:    #ffffff;
-  --bg-grouped:     #f2f2f7;
+  --bg-grouped:     #87ceeb;
   --bg-inset:       #e5e5ea;
 
   /* Labels */
-  --label-primary:   #1c1c1e;
+  --label-primary:   #1a3a52;
   --label-secondary: #3c3c43;
   --label-tertiary:  rgba(60,60,67,0.6);
   --label-quaternary:rgba(60,60,67,0.3);
@@ -54,10 +54,10 @@
 /* ── Dark mode tokens ────────────────────────────────────────────── */
 .dark {
   /* Backgrounds */
-  --bg-base:        #1c1c1e;
+  --bg-base:        #1a3a52;
   --bg-surface:     #2c2c2e;
   --bg-elevated:    #3a3a3c;
-  --bg-grouped:     #1c1c1e;
+  --bg-grouped:     #1a3a52;
   --bg-inset:       #3a3a3c;
 
   /* Labels */
