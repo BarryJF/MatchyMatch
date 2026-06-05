@@ -16,6 +16,7 @@ Snake is a classic arcade game where the player controls a snake that moves arou
 - **Space**: Pause/Resume game
 - **R**: Restart game
 - **Esc**: Quit game
+- **Mobile**: Swipe gestures or on-screen D-pad
 
 ### Scoring System
 - **Food**: 10 points per food item eaten
@@ -92,25 +93,25 @@ Snake is a classic arcade game where the player controls a snake that moves arou
 
 ## Difficulty Levels
 
-### Level 1
-- Snake speed: Slow (200ms per move)
+### Level 1 (Chill)
+- Snake speed: Slow (180ms per move)
 - Grid size: 20x20
 - Food spawn rate: Normal
 - Obstacles: None
 
-### Level 2
-- Snake speed: Medium (150ms per move)
+### Level 2 (Normal)
+- Snake speed: Medium (120ms per move)
 - Grid size: 20x20
 - Food spawn rate: Normal
 - Obstacles: Walls appear on board
 
-### Level 3
-- Snake speed: Fast (100ms per move)
+### Level 3 (Fast)
+- Snake speed: Fast (70ms per move)
 - Grid size: 20x20
 - Food spawn rate: Increased
 - Obstacles: Multiple walls
 
-### Level 4+
+### Level 4+ (Extreme)
 - Snake speed: Very Fast (50ms per move)
 - Grid size: 20x20
 - Food spawn rate: High
@@ -204,7 +205,7 @@ Snake was first released as a game in the late 1970s and became widely popular i
 - Guaranteed spawn location exists
 
 ### Speed Progression
-- Base speed: 200ms per move
+- Base speed: 180ms per move (Chill mode)
 - Speed increases by 10% per level
 - Maximum speed: 50ms per move
 - Speed affects difficulty significantly
@@ -228,6 +229,8 @@ Snake was first released as a game in the late 1970s and became widely popular i
 - Food animation
 - Collision flash effect
 - Score pop-ups
+- Gradient snake body rendering
+- Animated eyes on snake head
 
 ### Statistics
 - Total games played
@@ -235,6 +238,29 @@ Snake was first released as a game in the late 1970s and became widely popular i
 - Average score
 - Total food eaten
 - Total distance traveled
+
+## Implementation Details
+
+### Technology Stack
+- **Frontend Framework**: React/Vue.js
+- **Rendering**: Canvas API for grid-based graphics
+- **State Management**: Component state or Redux
+- **Input Handling**: Keyboard events and touch gestures
+- **Storage**: LocalStorage for high scores and settings
+
+### Key Components
+- **SnakeBoard**: Main game canvas and logic
+- **GameOverlay**: UI for game states (pause, game over, etc.)
+- **ScoreDisplay**: Real-time score and best score tracking
+- **Controls**: Keyboard and mobile input handling
+- **DPad**: On-screen directional pad for mobile devices
+
+### Performance Considerations
+- Use requestAnimationFrame for smooth animations
+- Optimize collision detection algorithms
+- Minimize DOM updates during gameplay
+- Cache grid calculations
+- Throttle input events on mobile
 
 ## Fun Facts
 
@@ -245,6 +271,37 @@ Snake was first released as a game in the late 1970s and became widely popular i
 - Online Snake games attract millions of players daily
 - The longest recorded snake in a single game is over 10,000 segments
 - Snake is often used as a programming exercise for learning game development
+
+## Troubleshooting
+
+### Common Issues
+
+**Snake moves too fast**
+- Select a slower difficulty level (Chill mode)
+- Check your device's performance settings
+
+**Snake doesn't respond to input**
+- Ensure the game window is focused
+- Try using arrow keys instead of WASD
+- On mobile, ensure the D-pad is visible
+
+**High score not saving**
+- Check browser's LocalStorage is enabled
+- Clear browser cache and try again
+- Ensure cookies are not blocked
+
+**Game freezes**
+- Restart the game
+- Close other applications to free up memory
+- Try a different browser
+
+## Accessibility Features
+
+- **Keyboard Navigation**: Full keyboard support for all controls
+- **Mobile Support**: Touch gestures and on-screen D-pad
+- **Dark Mode**: Respects system dark mode preferences
+- **Color Contrast**: High contrast visuals for visibility
+- **Pause Feature**: Ability to pause at any time for breaks
 
 ## Conclusion
 
