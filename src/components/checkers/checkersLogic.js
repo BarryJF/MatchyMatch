@@ -209,7 +209,7 @@ export function countPieces(board, player) {
 /**
  * Get game status
  */
-export function getGameStatus(board, currentPlayer) {
+export function getGameStatus(board) {
   const redPieces = countPieces(board, PLAYER.RED)
   const blackPieces = countPieces(board, PLAYER.BLACK)
   const redHasMoves = hasLegalMoves(board, PLAYER.RED)
