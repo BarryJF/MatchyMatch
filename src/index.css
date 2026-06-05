@@ -20,7 +20,7 @@
   --separator-opaque:#c6c6c8;
 
   /* Apple system blue */
-  --accent:          #007aff;
+  --accent:          #0052cc;
   --accent-light:    rgba(0,122,255,0.12);
   --accent-mid:      rgba(0,122,255,0.22);
 
@@ -71,7 +71,7 @@
   --separator-opaque:#48484a;
 
   /* Apple system blue stays the same */
-  --accent:          #0a84ff;
+  --accent:          #0052cc;
   --accent-light:    rgba(10,132,255,0.18);
   --accent-mid:      rgba(10,132,255,0.28);
 
@@ -125,7 +125,7 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #007aff 0%, #5856d6 100%);
+  background: linear-gradient(135deg, #0052cc 0%, #5856d6 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -217,7 +217,7 @@ body {
   transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 .btn-primary:hover:not(:disabled) {
-  background: #0071eb;
+  background: #003d99;
   box-shadow: 0 4px 16px rgba(0,122,255,0.45);
   transform: translateY(-1px);
 }
