@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import {
   initializeBoard,
   getValidMoves,
@@ -24,19 +24,23 @@ export default function CheckersBoard({ onNewGame }) {
   const [difficulty, setDifficulty] = useState('medium')
   const [gameStarted, setGameStarted] = useState(false)
   const [isAIThinking, setIsAIThinking] = useState(false)
+  const gameStatusRef = useRef({ status: 'active', winner: null })
 
-  // Check game status
+  // Update game status ref whenever board changes
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => {
-    const status = getGameStatus(board, currentPlayer)
+    const status = getGameStatus(board)
+    gameStatusRef.current = status
     if (status.status === 'game-over') {
       setGameStatus('game-over')
       setWinner(status.winner)
     }
-  }, [board, currentPlayer])
+  }, [board])
 
   // AI move
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => {
-    if (currentPlayer === PLAYER.BLACK && gameStatus === 'active' && gameStarted) {
+    if (currentPlayer === PLAYER.BLACK && gameStatusRef.current.status === 'active' && gameStarted) {
       setIsAIThinking(true)
       const timer = setTimeout(() => {
         const move = getAIMove(board, difficulty)
@@ -66,57 +70,63 @@ export default function CheckersBoard({ onNewGame }) {
 
       return () => clearTimeout(timer)
     }
-  }, [currentPlayer, gameStatus, board, difficulty, gameStarted])
+  }, [currentPlayer, gameStarted, board, difficulty])
 
-  const handleSquareClick = (row, col) => {
-    if (gameStatus === 'game-over' || isAIThinking) return
+  const handleSquareClick = useCallback((row, col) => {
+    if (gameStatusRef.current.status === 'game-over' || isAIThinking) return
 
-    const piece = board[row][col]
-    const isPlayerPiece = piece === PIECE_TYPE.RED || piece === PIECE_TYPE.RED_KING
+    setBoard((prevBoard) => {
+      const piece = prevBoard[row][col]
+      const isPlayerPiece = piece === PIECE_TYPE.RED || piece === PIECE_TYPE.RED_KING
 
-    // If clicking on own piece, select it
-    if (isPlayerPiece && currentPlayer === PLAYER.RED) {
-      setSelectedPiece({ row, col })
-      const forced = getForcedCaptures(board, PLAYER.RED)
-      const moves = getValidMoves(board, row, col, forced.length > 0 ? forced : null)
-      setValidMoves(moves)
-      return
-    }
+      // If clicking on own piece, select it
+      if (isPlayerPiece && currentPlayer === PLAYER.RED) {
+        setSelectedPiece({ row, col })
+        const forced = getForcedCaptures(prevBoard, PLAYER.RED)
+        const moves = getValidMoves(prevBoard, row, col, forced.length > 0 ? forced : null)
+        setValidMoves(moves)
+        return prevBoard
+      }
 
-    // If a piece is selected and clicking on valid move
-    if (selectedPiece) {
-      const move = validMoves.find((m) => m.to.row === row && m.to.col === col)
-      if (move) {
-        const newBoard = executeMove(board, move)
-        setBoard(newBoard)
+      // If a piece is selected and clicking on valid move
+      if (selectedPiece) {
+        const move = validMoves.find((m) => m.to.row === row && m.to.col === col)
+        if (move) {
+          const newBoard = executeMove(prevBoard, move)
 
-        // Check for additional captures
-        const additionalCaptures = getValidMoves(newBoard, move.to.row, move.to.col).filter((m) => m.capture !== null)
-        if (move.capture && additionalCaptures.length > 0) {
-          // Continue with same piece
-          setSelectedPiece({ row: move.to.row, col: move.to.col })
-          setValidMoves(additionalCaptures)
+          // Check for additional captures
+          const additionalCaptures = getValidMoves(newBoard, move.to.row, move.to.col).filter((m) => m.capture !== null)
+          if (move.capture && additionalCaptures.length > 0) {
+            // Continue with same piece
+            setSelectedPiece({ row: move.to.row, col: move.to.col })
+            setValidMoves(additionalCaptures)
+          } else {
+            // Switch to black player
+            setCurrentPlayer(PLAYER.BLACK)
+            setSelectedPiece(null)
+            setValidMoves([])
+          }
+
+          if (move.capture) {
+            setRedScore((s) => s + 1)
+          }
+
+          if (!gameStarted) {
+            setGameStarted(true)
+          }
+
+          return newBoard
         } else {
-          // Switch to black player
-          setCurrentPlayer(PLAYER.BLACK)
+          // Deselect
           setSelectedPiece(null)
           setValidMoves([])
+          return prevBoard
         }
-
-        if (move.capture) {
-          setRedScore((s) => s + 1)
-        }
-
-        if (!gameStarted) {
-          setGameStarted(true)
-        }
-      } else {
-        // Deselect
-        setSelectedPiece(null)
-        setValidMoves([])
       }
-    }
-  }
+
+      return prevBoard
+    })
+  }, [currentPlayer, selectedPiece, validMoves, gameStarted, isAIThinking])
 
   const handleNewGame = () => {
     setBoard(initializeBoard())
@@ -128,6 +138,7 @@ export default function CheckersBoard({ onNewGame }) {
     setRedScore(0)
     setBlackScore(0)
     setGameStarted(false)
+    gameStatusRef.current = { status: 'active', winner: null }
     onNewGame()
   }
 
