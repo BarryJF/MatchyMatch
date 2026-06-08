@@ -1,0 +1,252 @@
+.chess-game {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Header */
+.chess-header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.chess-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--label-primary);
+  margin: 0 0 4px 0;
+}
+
+.chess-subtitle {
+  font-size: 14px;
+  color: var(--label-tertiary);
+  margin: 0;
+}
+
+/* Layout */
+.chess-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  width: 100%;
+  justify-content: center;
+}
+
+/* Board wrapper with coordinates */
+.chess-board-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.board-with-ranks {
+  display: flex;
+  align-items: stretch;
+}
+
+/* Coordinate labels */
+.board-coordinates {
+  display: flex;
+}
+
+.board-coordinates.files {
+  flex-direction: row;
+  justify-content: space-around;
+  width: 100%;
+  max-width: 600px;
+  padding: 0 24px;
+  margin-bottom: 4px;
+}
+
+.board-coordinates.ranks {
+  flex-direction: column;
+  justify-content: space-around;
+  width: 24px;
+  margin-right: 4px;
+}
+
+.coord-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--label-tertiary);
+  text-align: center;
+  user-select: none;
+}
+
+/* Side panel */
+.chess-side-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  max-width: 260px;
+  flex: 1;
+}
+
+/* Game over overlay */
+.game-over-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.game-over-card {
+  background-color: var(--bg-base);
+  border-radius: 16px;
+  padding: 40px 32px;
+  text-align: center;
+  max-width: 380px;
+  width: 90%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.game-over-emoji {
+  font-size: 64px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.game-over-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--label-primary);
+  margin: 0 0 12px 0;
+}
+
+.game-over-message {
+  font-size: 16px;
+  color: var(--label-secondary);
+  margin: 0 0 8px 0;
+}
+
+.game-over-moves {
+  font-size: 14px;
+  color: var(--label-tertiary);
+  margin: 0 0 24px 0;
+}
+
+.game-over-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-play-again {
+  padding: 12px 24px;
+  background-color: #5e5ce6;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 48px;
+}
+
+.btn-play-again:hover {
+  background-color: #4a48d0;
+  transform: translateY(-1px);
+}
+
+.btn-go-home {
+  padding: 12px 24px;
+  background-color: var(--bg-surface);
+  color: var(--label-primary);
+  border: 1px solid var(--label-tertiary);
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 48px;
+}
+
+.btn-go-home:hover {
+  background-color: var(--bg-base);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .chess-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .chess-side-panel {
+    min-width: unset;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .chess-title {
+    font-size: 24px;
+  }
+
+  .board-coordinates.files {
+    padding: 0 20px;
+  }
+
+  .board-coordinates.ranks {
+    width: 20px;
+  }
+
+  .coord-label {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chess-game {
+    padding: 0 8px;
+  }
+
+  .chess-title {
+    font-size: 20px;
+  }
+
+  .game-over-card {
+    padding: 28px 20px;
+  }
+
+  .game-over-emoji {
+    font-size: 48px;
+  }
+
+  .game-over-title {
+    font-size: 22px;
+  }
+}
