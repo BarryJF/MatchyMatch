@@ -125,6 +125,13 @@ const GAMES = [
     description: 'Capture all opponent pieces in this classic strategy game',
     color: '#8b4513',
   },
+  {
+    id: 'chess',
+    emoji: '♔',
+    name: 'Chess',
+    description: 'Play the classic game of chess — checkmate your opponent!',
+    color: '#5a2d0c',
+  },
 ]
 
 export default function GamePicker({ onGameSelect }) {
