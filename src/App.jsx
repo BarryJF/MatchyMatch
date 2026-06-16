@@ -21,6 +21,7 @@ import SnakeBoard from './components/snake/SnakeBoard'
 import SpellingBeeBoard from './components/spellingbee/SpellingBeeBoard'
 import Game2048Board from './components/game2048/Game2048Board'
 import CheckersBoard from './components/checkers/CheckersBoard'
+import PacmanBoard from './components/pacman/PacmanBoard'
 import { puzzles } from './data/puzzles'
 
 const envIndex = parseInt(import.meta.env.VITE_PUZZLE_INDEX, 10)
@@ -98,6 +99,8 @@ function App() {
           <Game2048Board key={`2048-${gameKey}`} />
         ) : activeGame === 'checkers' ? (
           <CheckersBoard key={`checkers-${gameKey}`} onNewGame={handleNewGame} />
+        ) : activeGame === 'pacman' ? (
+          <PacmanBoard key={`pacman-${gameKey}`} onNewGame={handleNewGame} />
         ) : (
           <SudokuBoard key={`sudoku-${gameKey}`} />
         )}
