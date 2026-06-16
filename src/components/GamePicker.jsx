@@ -125,6 +125,13 @@ const GAMES = [
     description: 'Capture all opponent pieces in this classic strategy game',
     color: '#8b4513',
   },
+  {
+    id: 'pacman',
+    emoji: '👾',
+    name: 'Pac-Man',
+    description: 'Navigate the maze, eat pellets, avoid ghosts',
+    color: '#ffff00',
+  },
 ]
 
 export default function GamePicker({ onGameSelect }) {
