@@ -165,7 +165,7 @@ export default function GameBoard({ puzzle, onNewGame }) {
             ref={gridRef}
             className={clsx(
               "grid gap-2 w-full",
-              "grid-cols-4 sm:grid-cols-5",
+              "grid-cols-4 md:grid-cols-5",
               isShaking && "shake"
             )}
           >
