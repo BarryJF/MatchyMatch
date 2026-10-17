@@ -156,6 +156,81 @@ Pacman was released in 1980 by Namco and became one of the most iconic video gam
 - Leaderboards
 - Multiple game modes
 
+## Implementation Guide
+
+### Game Architecture
+
+The Pacman game implementation follows a modular architecture with the following key components:
+
+#### Game Loop
+```javascript
+// Main game loop runs at 60 FPS
+function gameLoop() {
+  update();      // Update game state
+  render();      // Render to canvas
+  requestAnimationFrame(gameLoop);
+}
+```
+
+#### Core Systems
+- **Maze System**: Handles maze layout, collision detection, and pathfinding
+- **Entity System**: Manages Pacman, ghosts, pellets, and power-ups
+- **AI System**: Controls ghost behavior and movement patterns
+- **Scoring System**: Tracks points, lives, and level progression
+- **Input System**: Handles keyboard controls and player input
+
+### Key Classes
+
+#### Pacman Class
+- Properties: position, direction, speed, invincible, lives
+- Methods: move(), eat(), powerUp(), die(), reset()
+
+#### Ghost Class
+- Properties: position, direction, speed, color, behavior
+- Methods: move(), chase(), flee(), respawn()
+
+#### Maze Class
+- Properties: layout, width, height, pellets, powerPellets
+- Methods: isWall(), getPellet(), getPowerPellet(), reset()
+
+### Game Configuration
+
+```javascript
+const CONFIG = {
+  MAZE_WIDTH: 28,
+  MAZE_HEIGHT: 31,
+  PACMAN_SPEED: 2,
+  GHOST_SPEED: 1.5,
+  POWER_UP_DURATION: 8000, // milliseconds
+  PELLET_VALUE: 10,
+  POWER_PELLET_VALUE: 50,
+  GHOST_VALUES: [200, 400, 800, 1600],
+  INITIAL_LIVES: 3
+};
+```
+
+### AI Behavior Patterns
+
+#### Blinky (Red Ghost) - Chase Mode
+- Directly targets Pacman's current position
+- Most aggressive ghost
+- Increases speed on higher levels
+
+#### Pinky (Pink Ghost) - Ambush Mode
+- Targets 4 tiles ahead of Pacman's direction
+- Attempts to cut off escape routes
+- Effective at corners and intersections
+
+#### Inky (Blue Ghost) - Unpredictable Mode
+- Uses vector from Blinky to Pacman
+- Creates unpredictable movement patterns
+- Difficult to predict behavior
+
+#### Clyde (Orange Ghost) - Scatter Mode
+- Alternates between chasing and retreating
+- Chases when close, retreats when far
+- Provides varied difficulty
+
 ## Fun Facts
 
 - The original game was called "Puck Man" in Japan
@@ -164,6 +239,7 @@ Pacman was released in 1980 by Namco and became one of the most iconic video gam
 - Pacman's iconic "waka waka" sound is one of the most recognizable video game sounds
 - The game has been ported to nearly every gaming platform ever created
 - A perfect game (eating all pellets without losing a life) is extremely rare
+- The game has 256 levels before it crashes due to a buffer overflow (the famous "kill screen")
 
 ## Conclusion
 
